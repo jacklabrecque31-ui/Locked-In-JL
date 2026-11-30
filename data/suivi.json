@@ -553,6 +553,10 @@
   "COMP20900-S12": {
    "statut": "pret",
    "ordre": 12
+  },
+  "COMP20900-NCECF": {
+   "statut": "pret",
+   "ordre": 0
   }
  },
  "journal": [

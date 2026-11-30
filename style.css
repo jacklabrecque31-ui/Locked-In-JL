@@ -459,3 +459,30 @@ body:has(#player:not([hidden])) main { padding-bottom: 210px; }
 .exres.no { background: color-mix(in srgb, var(--bad) 14%, transparent); color: var(--bad); }
 .exres.show { background: var(--surface-3); color: var(--text); }
 .exexp { margin: 8px 0 0; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+
+/* ---------- Par cœur ---------- */
+.mbar { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; color: var(--muted); font-size: 0.86rem; font-weight: 600; }
+.mbar i { flex: 1; height: 8px; border-radius: 99px; background: var(--surface-3); overflow: hidden; }
+.mbar b { display: block; height: 100%; background: var(--cc, var(--violet)); border-radius: 99px; }
+.mcard { border-radius: 22px; padding: 22px 20px 18px; background: var(--surface-2); border: 1px solid var(--line-2); min-height: 190px; display: grid; align-content: space-between; gap: 18px; max-width: 640px; }
+.mcard.flip { border-color: var(--cc, var(--violet-2)); }
+.mface small { color: var(--cc, var(--violet-2)); font-weight: 700; font-size: 0.8rem; }
+.mtxt { font-size: 1.12rem; font-weight: 700; line-height: 1.45; margin-top: 6px; }
+.mnote { margin: 10px 0 0; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+.mrow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.btn.no { border-color: color-mix(in srgb, var(--bad) 50%, transparent); color: var(--bad); }
+.btn.yes { background: var(--ok); border-color: var(--ok); color: #0e0b1f; }
+.mleft { color: var(--faint); font-size: 0.82rem; margin-top: 10px; }
+.mdone { display: grid; gap: 8px; padding: 18px; border-radius: 20px; background: var(--surface-2); max-width: 640px; }
+.mdone span { color: var(--muted); font-size: 0.92rem; }
+.bq { display: grid; gap: 2px; margin-bottom: 10px; }
+.bq small { color: var(--faint); font-weight: 600; }
+.bq b { font-size: 1.08rem; }
+.bf { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 1.1rem; font-weight: 700; margin-bottom: 14px; }
+.slot { min-width: 64px; height: 44px; padding: 0 10px; border-radius: 12px; border: 2px dashed var(--line-2); background: none; color: var(--faint); font: 700 1rem "Plus Jakarta Sans", sans-serif; cursor: pointer; }
+.slot.on { border-style: solid; border-color: var(--violet-2); color: var(--text); background: var(--violet-soft); }
+.slot.ok { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 16%, transparent); }
+.slot.bad { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 14%, transparent); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.chip { height: 42px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--surface-2); color: var(--text); font: 700 0.95rem "Plus Jakarta Sans", sans-serif; cursor: pointer; }
+.chip:hover { border-color: var(--violet-2); }

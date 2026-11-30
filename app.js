@@ -379,8 +379,80 @@ function exerciceHtml(b) {
       <button class="btn sm pri" type="button" data-check>Vérifier</button><button class="lnk" type="button" data-show>Voir la réponse</button></div>
     <div class="exres" hidden></div><p class="exexp" hidden>${md(e.explication)}</p></li>`).join("")}</ol>`;
 }
-function guideHtml(s) {
-  const g = s.guide || [];
+
+/* ---------- Par cœur : cartes mémoire et formules à reconstruire ---------- */
+const MEMO = {}, BLD = {};
+const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const memoKey = (b, i) => `${b.id}:${i}`;
+function memoState(b, reset) {
+  if (!MEMO[b.id] || reset) {
+    const st = ls.get("li-memo", {});
+    const only = reset === "revoir";
+    let idx = b.cartes.map((_, i) => i);
+    if (only) idx = idx.filter((i) => !(st[memoKey(b, i)] >= 2));
+    MEMO[b.id] = { q: shuffle(idx.length ? idx : b.cartes.map((_, i) => i)), flip: false, vu: 0 };
+  }
+  return MEMO[b.id];
+}
+function memoInner(b) {
+  const m = memoState(b), st = ls.get("li-memo", {});
+  const sues = b.cartes.filter((_, i) => st[memoKey(b, i)] >= 2).length;
+  const bar = `<div class="mbar"><span>${sues} / ${b.cartes.length} sues</span><i><b style="width:${(100 * sues) / b.cartes.length}%"></b></i></div>`;
+  if (!m.q.length) return `${bar}<div class="mdone"><b>Paquet terminé.</b><span>Une carte est « sue » quand tu la réussis deux fois de suite.</span>
+    <div class="mrow"><button class="btn sm pri" type="button" data-mreset="revoir">Revoir celles à retravailler</button><button class="btn sm" type="button" data-mreset="tout">Tout le paquet</button></div></div>`;
+  const c = b.cartes[m.q[0]];
+  return `${bar}<div class="mcard ${m.flip ? "flip" : ""}">
+    <div class="mface"><small>${m.flip ? "Réponse" : "Question"}</small><div class="mtxt">${mdl(m.flip ? c.v : c.r)}</div>${m.flip && c.n ? `<p class="mnote">${md(c.n)}</p>` : ""}</div>
+    ${m.flip ? `<div class="mrow"><button class="btn sm no" type="button" data-mres="0">À revoir</button><button class="btn sm yes" type="button" data-mres="1">Je savais</button></div>`
+      : `<div class="mrow"><button class="btn sm pri" type="button" data-mflip>Voir la réponse</button></div>`}</div>
+    <div class="mleft">${m.q.length} carte${m.q.length > 1 ? "s" : ""} dans la pile</div>`;
+}
+function memoAct(id, act) {
+  const b = currentBlock(id); if (!b) return;
+  const m = memoState(b);
+  if (act === "flip") m.flip = true;
+  else if (act === "0" || act === "1") {
+    const i = m.q.shift(), st = ls.get("li-memo", {}), k = memoKey(b, i);
+    if (act === "1") st[k] = (st[k] || 0) + 1; else { st[k] = 0; m.q.splice(Math.min(3, m.q.length), 0, i); }
+    ls.set("li-memo", st); m.flip = false; markActive();
+  } else memoState(b, act);
+  document.querySelector(`[data-memo="${id}"]`).innerHTML = memoInner(b);
+}
+function bldState(b, reset) {
+  if (!BLD[b.id] || reset) BLD[b.id] = { q: shuffle(b.items.map((_, i) => i)), fill: [], ok: 0, n: 0, verdict: null };
+  const m = BLD[b.id];
+  if (m.q.length && m.chipsFor !== m.q[0]) { m.chipsFor = m.q[0]; m.chips = shuffle(b.pools[b.items[m.q[0]].famille]); }
+  return m;
+}
+function bldInner(b) {
+  const m = bldState(b);
+  if (!m.q.length) return `<div class="mdone"><b>${m.ok} / ${m.n} du premier coup.</b><span>Recommence jusqu'à faire un sans-faute.</span><div class="mrow"><button class="btn sm pri" type="button" data-breset>Recommencer</button></div></div>`;
+  const it = b.items[m.q[0]], pool = m.chips;
+  let k = 0;
+  const forme = esc(it.forme).replace(/_/g, () => { const v = m.fill[k], i = k++; const cls = m.verdict ? (v === it.rep[i] ? "ok" : "bad") : ""; return `<button type="button" class="slot ${v ? "on" : ""} ${cls}" data-bslot="${i}" aria-label="Case ${i + 1}">${v ? esc(v) : "?"}</button>`; });
+  return `<div class="bq"><small>${m.n + (m.verdict ? 0 : 1)} sur ${b.items.length}</small><b>${md(it.nom)}</b></div>
+    <div class="bf">= ${forme}</div>
+    ${m.verdict ? `<div class="exres ${m.verdict === "ok" ? "yes" : "no"}">${m.verdict === "ok" ? "Exact." : "Pas tout à fait. Bonne formule : " + esc(it.forme.split("_").reduce((a, x, i) => a + (i ? it.rep[i - 1] : "") + x, ""))}</div>${it.aide ? `<p class="exexp">${md(it.aide)}</p>` : ""}
+      <div class="mrow"><button class="btn sm pri" type="button" data-bnext>Formule suivante</button></div>`
+    : `<div class="chips">${pool.map((x) => `<button type="button" class="chip" data-bchip="${esc(x)}">${esc(x)}</button>`).join("")}</div>
+      <div class="mrow"><button class="btn sm pri" type="button" data-bcheck ${m.fill.filter(Boolean).length < it.rep.length ? "disabled" : ""}>Vérifier</button><button class="lnk" type="button" data-bclear>Effacer</button></div>`}`;
+}
+function bldAct(id, act, val) {
+  const b = currentBlock(id); if (!b) return;
+  const m = bldState(b), it = b.items[m.q[0]];
+  if (act === "chip" && !m.verdict) { const i = [...Array(it.rep.length).keys()].find((j) => !m.fill[j]); if (i !== undefined) m.fill[i] = val; }
+  if (act === "slot" && !m.verdict) m.fill[+val] = undefined;
+  if (act === "clear") m.fill = [];
+  if (act === "check") { m.n++; m.verdict = it.rep.every((x, i) => m.fill[i] === x) ? "ok" : "bad"; if (m.verdict === "ok") m.ok++; markActive(); }
+  if (act === "next") { const i = m.q.shift(); if (m.verdict === "bad") m.q.push(i); m.fill = []; m.verdict = null; m.chipsFor = null; }
+  if (act === "reset") bldState(b, true);
+  document.querySelector(`[data-bld="${id}"]`).innerHTML = bldInner(b);
+}
+function currentBlock(id) {
+  const r = route(), s = r.v === "seance" && S.seances.find((x) => x.id === r.s);
+  return s && [...(s.guide || []), ...(s.memo || [])].find((b) => b.id === id);
+}
+function guideHtml(s, g = s.guide || []) {
   const nav = `<nav class="gnav" aria-label="Sections du guide">${g.map((b) => `<button type="button" data-gjump="${esc(b.id)}">${esc(b.court || b.titre)}</button>`).join("")}</nav>`;
   return nav + g.map((b) => {
     let inner = "";
@@ -389,7 +461,9 @@ function guideHtml(s) {
     if (b.type === "escalier") inner = escalierHtml(b);
     if (b.type === "etapes") inner = `<ol class="gol">${b.etapes.map((p) => `<li>${md(p)}</li>`).join("")}</ol>`;
     if (b.type === "exercice") inner = exerciceHtml(b);
-    const kind = { escalier: "Escalier", exercice: "Exercice" }[b.type] || "";
+    if (b.type === "memo") inner = `<div class="memo" data-memo="${esc(b.id)}">${memoInner(b)}</div>`;
+    if (b.type === "construire") inner = `<div class="bld" data-bld="${esc(b.id)}">${bldInner(b)}</div>`;
+    const kind = { escalier: "Escalier", exercice: "Exercice", memo: "Cartes mémoire", construire: "Reconstruire" }[b.type] || "";
     return `<section class="card sec gblock ${b.type}" id="g-${esc(b.id)}">${kind ? `<div class="gkind">${kind}</div>` : ""}<h2>${md(b.titre)}</h2>${inner}
       ${b.source || b.diapo ? `<div class="gsrc">${b.source ? `<span>${esc(b.source)}</span>` : ""}${slideBtn(b.diapo)}</div>` : ""}</section>`;
   }).join("");
@@ -417,10 +491,11 @@ function viewSeance(id, tab) {
   const s = S.seances.find((x) => x.id === id); if (!s || !ready(s)) return viewCourses();
   const c = course(s.cours), n = nDiapos(s), cov = coverOf(s);
   const eps = S.audios.filter((a) => (a.seances || []).includes(s.id));
-  const tabs = [...(s.guide?.length ? [["guide", "Comprendre"]] : []), ["resume", "Résumé"], ...(n ? [["diapos", `Diapos (${n})`]] : []), ["fiche", "Fiche"], ["qcm", `QCM (${(s.qcm || []).length})`], ...(eps.length ? [["balado", "Balado"]] : [])];
-  if (!tabs.some(([k]) => k === tab)) tab = tabs[0][0];
+  const tabs = [...(s.guide?.length ? [["guide", "Comprendre"]] : []), ...(s.memo?.length ? [["memo", "Par cœur"]] : []), ["resume", "Résumé"], ...(n ? [["diapos", `Diapos (${n})`]] : []), ["fiche", "Fiche"], ["qcm", `QCM (${(s.qcm || []).length})`], ...(eps.length ? [["balado", "Balado"]] : [])];
+  if (!tabs.some(([k]) => k === tab)) tab = s.guide?.length ? "guide" : "resume";
   let body = "";
   if (tab === "guide") body = guideHtml(s);
+  if (tab === "memo") body = guideHtml(s, s.memo);
   if (tab === "resume") body = (s.resume || []).map((x) => `<section class="card sec"><h2>${md(x.titre)}</h2>${figsHtml(s, x.images)}<ul>${(x.points || []).map((p) => `<li>${md(p)}</li>`).join("")}</ul></section>`).join("");
   if (tab === "diapos") body = `<div class="decks">${s.diapos.map((d, di) => `<div><div class="deckh"><h2>${esc(d.nom)}</h2>${d.lien ? `<a href="${esc(d.lien)}" target="_blank" rel="noopener">Original sur ZoneCours</a>` : ""}</div>
       <div class="thumbs">${d.images.map((u, k) => `<button type="button" data-open="${di}:${k}" aria-label="Diapo ${k + 1}">${enc(u)}<span>${k + 1}</span></button>`).join("")}</div></div>`).join("")}</div>`;
@@ -429,7 +504,7 @@ function viewSeance(id, tab) {
   if (tab === "balado") body = `<div class="eps">${eps.map(epHtml).join("")}</div>`;
   const src = (s.sources || []).filter((x) => x.url && x.url.startsWith("http")).map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.nom)}</a>`).join("");
   return `<div style="${cc(s.cours)}"><a class="back" href="#cours/${s.cours}">${ic("left")}${esc(shortName(c) || s.cours)}</a>
-  <div class="shead"><div><div class="kicker">${s.cours}, séance ${esc(s.num.replace(/^S0?/, ""))}</div><h1>${esc(s.titre)}</h1>${src ? `<details class="srcs"><summary>Documents ZoneCours (${(s.sources || []).filter((x) => x.url && x.url.startsWith("http")).length})</summary><div>${src}</div></details>` : ""}</div>
+  <div class="shead"><div><div class="kicker">${s.cours}, ${/^S\d/.test(s.num) ? "séance " + esc(s.num.replace(/^S0?/, "")) : esc(s.num)}</div><h1>${esc(s.titre)}</h1>${src ? `<details class="srcs"><summary>Documents ZoneCours (${(s.sources || []).filter((x) => x.url && x.url.startsWith("http")).length})</summary><div>${src}</div></details>` : ""}</div>
     ${cov ? `<button class="deckhero" type="button" data-open="0:0" data-cover aria-label="Parcourir les diapos">${enc(cov)}<span class="ov">${ic("slides")}${n ? `Parcourir les ${n} diapos` : "Voir les diapos"}</span></button>` : ""}</div>
   <div class="seg" role="tablist">${tabs.map(([k, l]) => `<button role="tab" type="button" data-tab="${k}" aria-selected="${tab === k}">${l}</button>`).join("")}</div>
   <div>${body}</div></div>`;
@@ -582,6 +657,16 @@ document.addEventListener("click", async (e) => {
   if (ds.lockout !== undefined) { await keyDel(); location.reload(); return; }
   if (ds.week !== undefined) { const w = +ds.week; S.weekOff = w === 0 ? 0 : S.weekOff + w; render(); return; }
   if (ds.day) { $("#j-" + ds.day)?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+  { const mb = t.closest("[data-memo]"), bb = t.closest("[data-bld]");
+    if (mb && ds.mflip !== undefined) return memoAct(mb.dataset.memo, "flip");
+    if (mb && ds.mres) return memoAct(mb.dataset.memo, ds.mres);
+    if (mb && ds.mreset) return memoAct(mb.dataset.memo, ds.mreset);
+    if (bb && ds.bchip) return bldAct(bb.dataset.bld, "chip", ds.bchip);
+    if (bb && ds.bslot) return bldAct(bb.dataset.bld, "slot", ds.bslot);
+    if (bb && ds.bclear !== undefined) return bldAct(bb.dataset.bld, "clear");
+    if (bb && ds.bcheck !== undefined) return bldAct(bb.dataset.bld, "check");
+    if (bb && ds.bnext !== undefined) return bldAct(bb.dataset.bld, "next");
+    if (bb && ds.breset !== undefined) return bldAct(bb.dataset.bld, "reset"); }
   if (ds.gjump) { document.getElementById("g-" + ds.gjump)?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
   if (ds.slide && s) { const n = parseInt(ds.slide, 10); if (s.diapos?.length) openFromSeance(s, 0, n - 1); return; }
   if (ds.fdc) { t.parentElement.querySelectorAll("[data-fdc]").forEach((b) => b.setAttribute("aria-pressed", b === t)); return; }
