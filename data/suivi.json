@@ -1,6 +1,6 @@
 {
  "_note": "Suivi public non sensible (ids Canvas et numéros de séance) pour l'automatisation. Le contenu reste chiffré.",
- "derniereVerif": "2026-11-30T07:50:08-05:00",
+ "derniereVerif": "2026-12-01T08:24:56-05:00",
  "coursCanvas": {
   "COMP20900": 12354,
   "COMP20929": 10513,
@@ -133,7 +133,8 @@
    1763344,
    1530826,
    1755379,
-   1777042
+   1777042,
+   1796993
   ],
   "COMP20929": [
    1178487,
@@ -587,6 +588,7 @@
   "2026-11-27 : rien de nouveau côté séances; examen modèle final COMP20900 intégré (corrigé proposé dans S2, S3, S6 à S11 : régularisations CSI, amortissement, vente en ligne, flux de Chez Pierre); COMP20929-S10-S11 enrichie (sommaire officiel des formules d'écarts); directives du final MATH10620 dans l'agenda; solutions Excel non extraites; agenda mis à jour; 3 PDF COMP20929 S09 toujours non extraits",
   "2026-11-28 : rien de nouveau côté séances; énoncé corrigé de Société G.O. inc. (COMP20900-S11) : seule correction, l'inversion des frais payés d'avance (3 080 $) et des placements (20 000 $) au bilan 2025, déjà conforme à la solution, séance inchangée; agenda mis à jour; 3 PDF COMP20929 S09 toujours non extraits",
   "2026-11-29 : COMP20900-S12 ajoutée (synthèse Roby Sports inc. : corrigé proposé des dix écritures de correction; balado en production); agenda mis à jour; 3 PDF COMP20929 S09 toujours non extraits",
-  "2026-11-30 : rien de nouveau côté séances; balado COMP20900-S12 publié; agenda mis à jour (finaux du 4, 5, 6 et 15 décembre); 3 PDF COMP20929 S09 toujours non extraits"
+  "2026-11-30 : rien de nouveau côté séances; balado COMP20900-S12 publié; agenda mis à jour (finaux du 4, 5, 6 et 15 décembre); 3 PDF COMP20929 S09 toujours non extraits",
+  "2026-12-01 : rien de nouveau côté séances; nouvelle version de l'examen modèle final COMP20900 (correction mineure de l'énoncé, séances inchangées); agenda mis à jour; 3 PDF COMP20929 S09 toujours non extraits"
  ]
 }
