@@ -486,3 +486,4 @@ body:has(#player:not([hidden])) main { padding-bottom: 210px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
 .chip { height: 42px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--surface-2); color: var(--text); font: 700 0.95rem "Plus Jakarta Sans", sans-serif; cursor: pointer; }
 .chip:hover { border-color: var(--violet-2); }
+.gtab td strong { white-space: nowrap; }
