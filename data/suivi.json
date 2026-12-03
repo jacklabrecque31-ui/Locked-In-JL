@@ -1,6 +1,6 @@
 {
  "_note": "Suivi public non sensible (ids Canvas et numéros de séance) pour l'automatisation. Le contenu reste chiffré.",
- "derniereVerif": "2026-12-02T07:51:43-05:00",
+ "derniereVerif": "2026-12-03T07:53:36-05:00",
  "coursCanvas": {
   "COMP20900": 12354,
   "COMP20929": 10513,
@@ -134,7 +134,8 @@
    1530826,
    1755379,
    1777042,
-   1796993
+   1796993,
+   1797747
   ],
   "COMP20929": [
    1178487,
@@ -311,7 +312,8 @@
    1723520,
    1723543,
    1754475,
-   1772928
+   1772928,
+   1801170
   ],
   "MATH10620": [
    292438,
@@ -452,7 +454,7 @@
    "ordre": 11
   },
   "ENTR11000-S12": {
-   "statut": "a_venir",
+   "statut": "pret",
    "ordre": 12
   },
   "ENTR11000-S2": {
@@ -561,7 +563,6 @@
   }
  },
  "journal": [
-  "2026-10-25 : inventaire initial, 23 séances prêtes",
   "2026-11-01 : passage au site GitHub Pages",
   "2026-11-01 : COMP20900-S8, COMP20929-S08-S09, MATH10620-S8, MATH10620-S9, ENTR11000-S5, ENTR11000-S6, ENTR11000-S9 ajoutées (rattrapage manuel)",
   "2026-11-05 : COMP20900-S9",
@@ -590,6 +591,7 @@
   "2026-11-29 : COMP20900-S12 ajoutée (synthèse Roby Sports inc. : corrigé proposé des dix écritures de correction; balado en production); agenda mis à jour; 3 PDF COMP20929 S09 toujours non extraits",
   "2026-11-30 : rien de nouveau côté séances; balado COMP20900-S12 publié; agenda mis à jour (finaux du 4, 5, 6 et 15 décembre); 3 PDF COMP20929 S09 toujours non extraits",
   "2026-12-01 : rien de nouveau côté séances; nouvelle version de l'examen modèle final COMP20900 (correction mineure de l'énoncé, séances inchangées); agenda mis à jour; 3 PDF COMP20929 S09 toujours non extraits",
-  "2026-12-02 : rien de nouveau (pas de nouvelle récupération ZoneCours depuis le 1er décembre); agenda mis à jour (finaux du 4, 5, 6 et 15 décembre, R6 le 8); 3 PDF COMP20929 S09 toujours non extraits"
+  "2026-12-02 : rien de nouveau (pas de nouvelle récupération ZoneCours depuis le 1er décembre); agenda mis à jour (finaux du 4, 5, 6 et 15 décembre, R6 le 8); 3 PDF COMP20929 S09 toujours non extraits",
+  "2026-12-03 : ENTR11000-S12 ajoutée (cas Les Fermes Lufa en examen blanc, concours de pitchs, révision du parcours; diapos; balado en production); nouvelle version de l'examen modèle final COMP20900 : seule correction, l'équipement de CSI acheté le 31 mai 2022 (au lieu de début mai), ce qui confirme le cumul de 60 000 $ et le corrigé déjà publié, séances inchangées; agenda mis à jour; 3 PDF COMP20929 S09 toujours non extraits"
  ]
 }
