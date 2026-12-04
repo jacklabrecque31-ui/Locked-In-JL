@@ -1,6 +1,6 @@
 {
  "_note": "Suivi public non sensible (ids Canvas et numéros de séance) pour l'automatisation. Le contenu reste chiffré.",
- "derniereVerif": "2026-12-03T07:53:36-05:00",
+ "derniereVerif": "2026-12-04T07:53:06-05:00",
  "coursCanvas": {
   "COMP20900": 12354,
   "COMP20929": 10513,
@@ -563,7 +563,6 @@
   }
  },
  "journal": [
-  "2026-11-01 : passage au site GitHub Pages",
   "2026-11-01 : COMP20900-S8, COMP20929-S08-S09, MATH10620-S8, MATH10620-S9, ENTR11000-S5, ENTR11000-S6, ENTR11000-S9 ajoutées (rattrapage manuel)",
   "2026-11-05 : COMP20900-S9",
   "2026-11-08 : MATH10620-S9 et ENTR11000-S8 enrichies (diapos de séance)",
@@ -592,6 +591,7 @@
   "2026-11-30 : rien de nouveau côté séances; balado COMP20900-S12 publié; agenda mis à jour (finaux du 4, 5, 6 et 15 décembre); 3 PDF COMP20929 S09 toujours non extraits",
   "2026-12-01 : rien de nouveau côté séances; nouvelle version de l'examen modèle final COMP20900 (correction mineure de l'énoncé, séances inchangées); agenda mis à jour; 3 PDF COMP20929 S09 toujours non extraits",
   "2026-12-02 : rien de nouveau (pas de nouvelle récupération ZoneCours depuis le 1er décembre); agenda mis à jour (finaux du 4, 5, 6 et 15 décembre, R6 le 8); 3 PDF COMP20929 S09 toujours non extraits",
-  "2026-12-03 : ENTR11000-S12 ajoutée (cas Les Fermes Lufa en examen blanc, concours de pitchs, révision du parcours; diapos; balado en production); nouvelle version de l'examen modèle final COMP20900 : seule correction, l'équipement de CSI acheté le 31 mai 2022 (au lieu de début mai), ce qui confirme le cumul de 60 000 $ et le corrigé déjà publié, séances inchangées; agenda mis à jour; 3 PDF COMP20929 S09 toujours non extraits"
+  "2026-12-03 : ENTR11000-S12 ajoutée (cas Les Fermes Lufa en examen blanc, concours de pitchs, révision du parcours; diapos; balado en production); nouvelle version de l'examen modèle final COMP20900 : seule correction, l'équipement de CSI acheté le 31 mai 2022 (au lieu de début mai), ce qui confirme le cumul de 60 000 $ et le corrigé déjà publié, séances inchangées; agenda mis à jour; 3 PDF COMP20929 S09 toujours non extraits",
+  "2026-12-04 : rien de nouveau côté séances; solution des TI#3 et TI#4 intégrée à COMP20929-S08-S09 (cheminement et RN/RA de deux ateliers) et à COMP20929-S10-S11 (écarts prix, quantité, combinaison et rendement de trois MP, PMS et composition standard); balado ENTR11000-S12 publié; nouvelle version de l'examen modèle final COMP20900 : seule correction, les dates de remboursement des hypothèques de Chez Pierre (2024 au lieu de 2021), ce qui confirme la tranche courante de 9 590 $ et le corrigé déjà publié, séances inchangées; agenda mis à jour; 3 PDF COMP20929 S09 toujours non extraits"
  ]
 }
